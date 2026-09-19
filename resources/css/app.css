@@ -1,0 +1,322 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@layer base {
+  :root {
+    --color-surface-base: #070B12;
+    --color-surface-card: #0D1424;
+    --color-surface-card-hover: #121C32;
+    --color-brand-emerald: #10b981;
+    --color-brand-mint: #34d399;
+    --color-brand-dark: #059669;
+    --color-border-subtle: rgba(255, 255, 255, 0.08);
+    --color-border-highlight: rgba(255, 255, 255, 0.16);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #070B12;
+    color: #f1f5f9;
+    overflow-x: hidden;
+  }
+
+  /* Custom Sleek Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #070B12;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #10b981 0%, #0d2847 100%);
+    border-radius: 9999px;
+    border: 2px solid #070B12;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #34d399;
+  }
+}
+
+/* Keyframe Animations (Natural & Eased) */
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes auraBreathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.55;
+    filter: blur(80px);
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.75;
+    filter: blur(95px);
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Utility Animations */
+.animate-float-gentle {
+  animation: floatGentle 5s ease-in-out infinite;
+}
+
+.animate-aura-breathe {
+  animation: auraBreathe 7s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Glass Panels & Modern Human-Crafted Surfaces */
+.glass-nav {
+  background: rgba(7, 11, 18, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.glass-card {
+  background: linear-gradient(180deg, rgba(14, 21, 36, 0.78) 0%, rgba(9, 14, 25, 0.88) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  background: linear-gradient(180deg, rgba(18, 27, 46, 0.88) 0%, rgba(11, 18, 31, 0.94) 100%);
+  border-color: rgba(16, 185, 129, 0.35);
+  border-top-color: rgba(52, 211, 153, 0.5);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6), 0 0 25px -5px rgba(16, 185, 129, 0.15);
+}
+
+.glass-pill {
+  background: rgba(16, 185, 129, 0.08);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(16, 185, 129, 0.22);
+  color: #34d399;
+}
+
+.glass-input {
+  background: rgba(10, 16, 28, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+  backdrop-filter: blur(10px);
+  transition: all 0.25s ease;
+}
+
+.glass-input:focus {
+  border-color: #10b981;
+  background: rgba(13, 21, 37, 0.95);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15), 0 4px 20px rgba(16, 185, 129, 0.12);
+  outline: none;
+}
+
+/* Typography & Gradients */
+.text-gradient-emerald {
+  background: linear-gradient(135deg, #ffffff 25%, #a7f3d0 70%, #34d399 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-silver {
+  background: linear-gradient(180deg, #ffffff 20%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-brand {
+  background: linear-gradient(135deg, #ffffff 15%, #34d399 60%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Premium Buttons */
+.btn-himadikom {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #04100c;
+  font-weight: 700;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 18px rgba(16, 185, 129, 0.32);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-himadikom::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: translateX(-100%);
+  transition: 0.6s;
+}
+
+.btn-himadikom:hover::after {
+  transform: translateX(100%);
+}
+
+.btn-himadikom:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(16, 185, 129, 0.48);
+  filter: brightness(1.04);
+}
+
+.btn-himadikom-outline {
+  background: rgba(13, 20, 35, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f1f5f9;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-himadikom-outline:hover {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #34d399;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(16, 185, 129, 0.2);
+}
+
+/* Atmospheric Ambient Background */
+.bg-ambient-atmosphere {
+  background: 
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(16, 185, 129, 0.16) 0%, transparent 65%),
+    radial-gradient(circle at 10% 30%, rgba(14, 165, 233, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 90% 60%, rgba(16, 185, 129, 0.09) 0%, transparent 50%),
+    #070B12;
+}
+
+/* Spotlight Card Highlight effect container */
+.spotlight-wrapper {
+  position: relative;
+}
+
+.spotlight-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+    rgba(52, 211, 153, 0.12),
+    transparent 40%
+  );
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.spotlight-wrapper:hover::before {
+  opacity: 1;
+}
+
+/* Scroll reveal initial and active */
+.reveal-init {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Equalizer Waveform Animation */
+@keyframes barBounce {
+  0%, 100% {
+    height: 4px;
+  }
+  50% {
+    height: 24px;
+  }
+}
+
+.equalizer-bar {
+  width: 3.5px;
+  background: #10b981;
+  border-radius: 9999px;
+  height: 4px;
+  transition: height 0.2s ease;
+}
+
+.is-playing .equalizer-bar:nth-child(1) { animation: barBounce 0.75s ease-in-out infinite 0.1s; }
+.is-playing .equalizer-bar:nth-child(2) { animation: barBounce 0.75s ease-in-out infinite 0.35s; }
+.is-playing .equalizer-bar:nth-child(3) { animation: barBounce 0.75s ease-in-out infinite 0.18s; }
+.is-playing .equalizer-bar:nth-child(4) { animation: barBounce 0.75s ease-in-out infinite 0.45s; }
+.is-playing .equalizer-bar:nth-child(5) { animation: barBounce 0.75s ease-in-out infinite 0.22s; }
+.is-playing .equalizer-bar:nth-child(6) { animation: barBounce 0.75s ease-in-out infinite 0.4s; }
+.is-playing .equalizer-bar:nth-child(7) { animation: barBounce 0.75s ease-in-out infinite 0.15s; }
+.is-playing .equalizer-bar:nth-child(8) { animation: barBounce 0.75s ease-in-out infinite 0.3s; }
+
+/* Vinyl Disc Spin Animation */
+@keyframes spinDisc {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vinyl-disc {
+  transition: transform 0.5s ease;
+}
+
+.vinyl-disc.is-playing {
+  animation: spinDisc 12s linear infinite;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-float-gentle, .animate-aura-breathe, .animate-pulse-soft, .vinyl-disc.is-playing, .is-playing .equalizer-bar {
+    animation: none !important;
+  }
+}
