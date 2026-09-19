@@ -15,7 +15,11 @@ class HomeController extends Controller
         $profile = $this->getProfileData();
         $divisions = $this->getDivisionsData();
         $recentPrograms = array_slice($this->getProgramsData(), 0, 3);
-        $recentAspirations = Aspiration::latest()->take(3)->get();
+        try {
+            $recentAspirations = Aspiration::latest()->take(3)->get();
+        } catch (\Throwable) {
+            $recentAspirations = collect();
+        }
 
         return view('home', compact('profile', 'divisions', 'recentPrograms', 'recentAspirations'));
     }
@@ -57,7 +61,11 @@ class HomeController extends Controller
      */
     public function aspirations(): View
     {
-        $aspirations = Aspiration::latest()->get();
+        try {
+            $aspirations = Aspiration::latest()->get();
+        } catch (\Throwable) {
+            $aspirations = collect();
+        }
 
         return view('aspirations', compact('aspirations'));
     }

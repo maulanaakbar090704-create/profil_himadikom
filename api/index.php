@@ -31,6 +31,25 @@ if (! file_exists($sqliteTarget) && file_exists($sqliteSource)) {
 }
 
 // 3. Set serverless environment variables
+if (! getenv('APP_KEY')) {
+    $defaultKey = 'base64:eVY3DHbyS2vuYqM2y8WtUMCmcGfleN6Zor27JlhHQCY=';
+    putenv('APP_KEY='.$defaultKey);
+    $_ENV['APP_KEY'] = $defaultKey;
+    $_SERVER['APP_KEY'] = $defaultKey;
+}
+
+if (getenv('APP_DEBUG') === false) {
+    putenv('APP_DEBUG=true');
+    $_ENV['APP_DEBUG'] = 'true';
+    $_SERVER['APP_DEBUG'] = 'true';
+}
+
+if (! getenv('APP_ENV')) {
+    putenv('APP_ENV=production');
+    $_ENV['APP_ENV'] = 'production';
+    $_SERVER['APP_ENV'] = 'production';
+}
+
 putenv('LARAVEL_STORAGE_PATH='.$tmpStorage);
 putenv('DB_CONNECTION=sqlite');
 putenv('DB_DATABASE='.$sqliteTarget);
