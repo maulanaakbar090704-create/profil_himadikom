@@ -48,6 +48,7 @@ if (! getenv('APP_ENV')) {
     $_SERVER['APP_ENV'] = 'production';
 }
 
+putenv('APP_MAINTENANCE_DRIVER=file');
 putenv('LARAVEL_STORAGE_PATH='.$tmpStorage);
 putenv('DB_CONNECTION=sqlite');
 putenv('DB_DATABASE='.$sqliteTarget);
@@ -62,6 +63,8 @@ putenv('APP_ROUTES_CACHE='.$tmpStorage.'/bootstrap/cache/routes.php');
 putenv('APP_EVENTS_CACHE='.$tmpStorage.'/bootstrap/cache/events.php');
 
 // Also populate $_ENV and $_SERVER for instant access
+$_ENV['APP_MAINTENANCE_DRIVER'] = 'file';
+$_SERVER['APP_MAINTENANCE_DRIVER'] = 'file';
 $_ENV['LARAVEL_STORAGE_PATH'] = $tmpStorage;
 $_SERVER['LARAVEL_STORAGE_PATH'] = $tmpStorage;
 $_ENV['DB_CONNECTION'] = 'sqlite';
