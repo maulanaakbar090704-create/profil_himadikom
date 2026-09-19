@@ -38,11 +38,9 @@ if (! getenv('APP_KEY')) {
     $_SERVER['APP_KEY'] = $defaultKey;
 }
 
-if (getenv('APP_DEBUG') === false) {
-    putenv('APP_DEBUG=true');
-    $_ENV['APP_DEBUG'] = 'true';
-    $_SERVER['APP_DEBUG'] = 'true';
-}
+putenv('APP_DEBUG=true');
+$_ENV['APP_DEBUG'] = 'true';
+$_SERVER['APP_DEBUG'] = 'true';
 
 if (! getenv('APP_ENV')) {
     putenv('APP_ENV=production');
