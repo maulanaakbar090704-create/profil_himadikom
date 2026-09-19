@@ -73,6 +73,10 @@ $_ENV['VIEW_COMPILED_PATH'] = $tmpStorage.'/framework/views';
 $_ENV['CACHE_STORE'] = 'array';
 $_ENV['SESSION_DRIVER'] = 'cookie';
 $_ENV['LOG_CHANNEL'] = 'stderr';
+if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') {
+    $_SERVER['HTTPS'] = 'on';
+}
+$_SERVER['VERCEL'] = '1';
 
 // 4. Forward execution to Laravel's public entry point
 require __DIR__.'/../public/index.php';
