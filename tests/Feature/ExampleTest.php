@@ -43,21 +43,19 @@ class ExampleTest extends TestCase
         $response = $this->get(route('divisions'));
 
         $response->assertStatus(200);
-        $response->assertSee('6 Divisi Unggulan');
-        $response->assertSee('Litbang');
-        $response->assertSee('Kominfo');
+        $response->assertSee('6 Divisi Resmi');
+        $response->assertSee('Akademik');
+        $response->assertSee('Infokom');
     }
 
     /**
-     * Test programs page loads successfully.
+     * Test proker route redirects to home.
      */
-    public function test_programs_page_returns_a_successful_response(): void
+    public function test_proker_route_redirects_to_home(): void
     {
-        $response = $this->get(route('programs'));
+        $response = $this->get('/proker');
 
-        $response->assertStatus(200);
-        $response->assertSee('Program Kerja');
-        $response->assertSee('DIKOM IT FESTIVAL 2026');
+        $response->assertRedirect('/');
     }
 
     /**

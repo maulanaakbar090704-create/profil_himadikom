@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initBackToTop();
     initMarsAudioPlayer();
     initImageLightbox();
+    initWavingFlag();
 });
 
 /**
@@ -31,10 +32,12 @@ function initInteractiveSpotlight() {
 }
 
 /**
- * 2. Scroll Reveal Animations with Natural Stagger
+ * 2. Scroll Reveal Animations with Natural Stagger ("Setiap di turunin muncul")
  */
 function initScrollReveal() {
-    const revealElements = document.querySelectorAll('.reveal-init');
+    const revealElements = document.querySelectorAll(
+        '.reveal-on-scroll, .reveal-init, .kema-card, .kema-subcard, .org-tier-section'
+    );
     if (!revealElements.length) return;
 
     const revealObserver = new IntersectionObserver(
@@ -50,10 +53,17 @@ function initScrollReveal() {
                 }
             });
         },
-        { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+        { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
     );
 
-    revealElements.forEach((el) => revealObserver.observe(el));
+    revealElements.forEach((el, index) => {
+        el.classList.add('reveal-on-scroll');
+        if (!el.hasAttribute('data-delay')) {
+            const delay = (index % 4) * 90;
+            el.setAttribute('data-delay', delay.toString());
+        }
+        revealObserver.observe(el);
+    });
 }
 
 /**
@@ -66,10 +76,9 @@ function initNavbarScroll() {
     window.addEventListener('scroll', () => {
         const scrollY = window.pageYOffset;
         if (scrollY > 40) {
-            navbar.classList.add('shadow-2xl', 'shadow-black/50', 'bg-[#070B12]/95', 'border-b', 'border-white/10');
-            navbar.classList.remove('bg-transparent');
+            navbar.classList.add('shadow-2xl', 'shadow-blue-950/40', 'backdrop-blur-2xl');
         } else {
-            navbar.classList.remove('shadow-2xl', 'shadow-black/50', 'bg-[#070B12]/95', 'border-b', 'border-white/10');
+            navbar.classList.remove('shadow-2xl', 'shadow-blue-950/40', 'backdrop-blur-2xl');
         }
     });
 }
@@ -498,8 +507,10 @@ function initMarsAudioPlayer() {
 }
 
 /**
- * 11. Image Lightbox Modal for Jacket & Manuscript Inspection
+ * 11. Image Lightbox Modal with Animated Waving Flag Support
  */
+let lightboxFlagInstance = null;
+
 function initImageLightbox() {
     const lightboxTriggers = document.querySelectorAll('[data-lightbox-src]');
     if (!lightboxTriggers.length) return;
@@ -508,14 +519,29 @@ function initImageLightbox() {
     if (!modal) {
         modal = document.createElement('div');
         modal.id = 'lightboxModal';
-        modal.className = 'fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md items-center justify-center p-4 transition-opacity duration-300';
+        modal.className = 'fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-md items-center justify-center p-4 transition-opacity duration-300';
         modal.innerHTML = `
             <div class="relative max-w-4xl w-full flex flex-col items-center">
                 <button type="button" id="closeLightboxBtn" class="absolute -top-12 right-0 text-white/70 hover:text-white p-2 text-2xl font-bold transition">
                     &times;
                 </button>
-                <div class="relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-[#090E18] max-h-[85vh] flex items-center justify-center">
-                    <img id="lightboxImg" src="" alt="Pratinjau Foto" class="max-h-[80vh] w-auto object-contain">
+                <div class="relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-[#090E18] max-h-[85vh] w-full flex flex-col items-center justify-center p-4">
+                    <!-- Standard Photo Display -->
+                    <img id="lightboxImg" src="" alt="Pratinjau Foto" class="max-h-[75vh] w-auto object-contain">
+
+                    <!-- Interactive Animated Waving Flag Canvas Display -->
+                    <div id="lightboxFlagWrapper" class="hidden flex flex-col items-center w-full">
+                        <canvas id="lightboxFlagCanvas" width="760" height="540" class="max-h-[65vh] w-auto object-contain filter drop-shadow-[0_16px_36px_rgba(0,0,0,0.8)]"></canvas>
+                        <div class="flex flex-wrap items-center justify-center gap-3 mt-4">
+                            <button type="button" id="lightboxWindGustBtn" class="px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-bold transition flex items-center gap-1.5 active:scale-95">
+                                <span>💨 Tiup Angin Kencang</span>
+                            </button>
+                            <button type="button" id="lightboxTogglePlayBtn" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold transition flex items-center gap-1.5 active:scale-95">
+                                <span id="lightboxPlayIcon">⏸️</span>
+                                <span id="lightboxPlayText">Jeda Animasi</span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
                 <p id="lightboxCaption" class="mt-3 text-sm text-slate-300 text-center font-medium"></p>
             </div>
@@ -523,39 +549,361 @@ function initImageLightbox() {
         document.body.appendChild(modal);
 
         const closeBtn = document.getElementById('closeLightboxBtn');
-        closeBtn.addEventListener('click', () => {
+        const closeModal = () => {
             modal.classList.add('hidden');
             modal.classList.remove('flex');
-        });
-
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
+            if (lightboxFlagInstance) {
+                lightboxFlagInstance.stop();
             }
-        });
+        };
 
+        closeBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
+                closeModal();
             }
         });
+
+        // Lightbox wind controls
+        const lbGustBtn = document.getElementById('lightboxWindGustBtn');
+        if (lbGustBtn) {
+            lbGustBtn.addEventListener('click', () => {
+                if (lightboxFlagInstance) {
+                    lightboxFlagInstance.gust(2.8);
+                }
+            });
+        }
+
+        const lbToggleBtn = document.getElementById('lightboxTogglePlayBtn');
+        const lbPlayIcon = document.getElementById('lightboxPlayIcon');
+        const lbPlayText = document.getElementById('lightboxPlayText');
+        if (lbToggleBtn) {
+            lbToggleBtn.addEventListener('click', () => {
+                if (lightboxFlagInstance) {
+                    const isRunning = lightboxFlagInstance.toggle();
+                    lbPlayIcon.textContent = isRunning ? '⏸️' : '▶️';
+                    lbPlayText.textContent = isRunning ? 'Jeda Animasi' : 'Kibarkan Bendera';
+                }
+            });
+        }
     }
 
     const lightboxImg = document.getElementById('lightboxImg');
     const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxFlagWrapper = document.getElementById('lightboxFlagWrapper');
+    const lightboxFlagCanvas = document.getElementById('lightboxFlagCanvas');
 
     lightboxTriggers.forEach((trigger) => {
         trigger.addEventListener('click', () => {
             const src = trigger.getAttribute('data-lightbox-src');
             const caption = trigger.getAttribute('data-lightbox-caption') || '';
-            if (lightboxImg) lightboxImg.src = src;
+            const isFlag = trigger.getAttribute('data-lightbox-flag') === 'true';
+
             if (lightboxCaption) lightboxCaption.textContent = caption;
+
+            if (isFlag && lightboxFlagCanvas) {
+                if (lightboxImg) lightboxImg.classList.add('hidden');
+                if (lightboxFlagWrapper) {
+                    lightboxFlagWrapper.classList.remove('hidden');
+                    lightboxFlagWrapper.classList.add('flex');
+                }
+
+                if (!lightboxFlagInstance) {
+                    lightboxFlagInstance = new WavingFlag(lightboxFlagCanvas, src, {
+                        pole: true,
+                        amplitude: 20,
+                        speed: 0.0038,
+                    });
+                } else {
+                    lightboxFlagInstance.start();
+                }
+            } else {
+                if (lightboxFlagWrapper) {
+                    lightboxFlagWrapper.classList.add('hidden');
+                    lightboxFlagWrapper.classList.remove('flex');
+                }
+                if (lightboxImg) {
+                    lightboxImg.classList.remove('hidden');
+                    lightboxImg.src = src;
+                }
+                if (lightboxFlagInstance) {
+                    lightboxFlagInstance.stop();
+                }
+            }
+
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         });
     });
+}
+
+/**
+ * 12. Realistic 3D Canvas Waving Flag Simulation Class
+ */
+class WavingFlag {
+    constructor(canvas, imageSrc, options = {}) {
+        this.canvas = canvas;
+        this.ctx = canvas.getContext('2d');
+        this.image = new Image();
+        this.image.crossOrigin = 'anonymous';
+        this.image.src = imageSrc;
+        this.options = Object.assign({
+            pole: true,
+            amplitude: 16,
+            speed: 0.0036,
+            wavelength: 0.022,
+            shading: 0.44,
+            slices: 2,
+        }, options);
+
+        this.time = 0;
+        this.animId = null;
+        this.isLoaded = false;
+        this.isRunning = false;
+        this.windGust = 1.0;
+        this.targetWindGust = 1.0;
+
+        this.image.onload = () => {
+            this.isLoaded = true;
+            this.start();
+        };
+
+        // Interactive wind gusts on mouse hover
+        this.canvas.addEventListener('mousemove', (e) => {
+            const rect = this.canvas.getBoundingClientRect();
+            const relX = (e.clientX - rect.left) / rect.width;
+            this.targetWindGust = 1.0 + relX * 1.6;
+        });
+
+        this.canvas.addEventListener('mouseleave', () => {
+            this.targetWindGust = 1.0;
+        });
+    }
+
+    gust(strength = 2.4) {
+        this.targetWindGust = strength;
+        setTimeout(() => {
+            this.targetWindGust = 1.0;
+        }, 1800);
+    }
+
+    start() {
+        if (!this.isRunning) {
+            this.isRunning = true;
+            this.lastFrame = performance.now();
+            this.render = this.render.bind(this);
+            this.animId = requestAnimationFrame(this.render);
+        }
+    }
+
+    stop() {
+        if (this.isRunning) {
+            this.isRunning = false;
+            if (this.animId) {
+                cancelAnimationFrame(this.animId);
+                this.animId = null;
+            }
+        }
+    }
+
+    toggle() {
+        if (this.isRunning) {
+            this.stop();
+            return false;
+        } else {
+            this.start();
+            return true;
+        }
+    }
+
+    render(now) {
+        if (!this.isRunning) return;
+
+        const delta = Math.min(now - (this.lastFrame || now), 50);
+        this.lastFrame = now;
+
+        // Smooth gust response
+        this.windGust += (this.targetWindGust - this.windGust) * 0.06;
+        this.time += delta * this.options.speed * this.windGust;
+
+        const ctx = this.ctx;
+        const w = this.canvas.width;
+        const h = this.canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        if (!this.isLoaded) {
+            this.animId = requestAnimationFrame(this.render);
+            return;
+        }
+
+        const poleWidth = this.options.pole ? 10 : 0;
+        const flagX = poleWidth + 6;
+        const flagWidth = w - flagX - 18;
+        const flagHeight = h - 36;
+        const flagY = 22;
+
+        const imgW = this.image.naturalWidth;
+        const imgH = this.image.naturalHeight;
+        const sliceWidth = this.options.slices;
+        const numSlices = Math.ceil(flagWidth / sliceWidth);
+
+        const currentAmp = this.options.amplitude * this.windGust;
+
+        // Soft ground shadow under flag
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(flagX + flagWidth * 0.48, h - 8, flagWidth * 0.46, 6, 0, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.4)';
+        ctx.filter = 'blur(6px)';
+        ctx.fill();
+        ctx.restore();
+
+        // Render wavy cloth slices
+        for (let i = 0; i < numSlices; i++) {
+            const x = i * sliceWidth;
+            const progress = x / flagWidth; // 0.0 (anchored at pole) to 1.0 (free tip)
+
+            // Quadratic amplitude growth away from pole
+            const ampProgress = Math.pow(progress, 1.25);
+
+            // Primary harmonic wave
+            const phase1 = x * this.options.wavelength - this.time * 2.8;
+            const wave1 = Math.sin(phase1) * currentAmp * ampProgress;
+
+            // Secondary fluttering ripple
+            const phase2 = x * (this.options.wavelength * 2.2) - this.time * 4.6 + 0.8;
+            const wave2 = Math.sin(phase2) * (currentAmp * 0.35) * ampProgress;
+
+            const offsetY = wave1 + wave2;
+
+            // Horizontal contraction as flag wrinkles
+            const contraction = (1 - Math.cos(phase1)) * (ampProgress * 5.0);
+            const drawX = flagX + x - contraction;
+
+            // Source rectangle from texture
+            const sx = (x / flagWidth) * imgW;
+            const sw = (sliceWidth / flagWidth) * imgW;
+            const sy = 0;
+            const sh = imgH;
+
+            // Vertical perspective scale from slope
+            const slope = Math.cos(phase1) * (currentAmp * this.options.wavelength * ampProgress);
+            const heightFactor = Math.cos(Math.atan(slope));
+            const drawH = flagHeight * heightFactor;
+            const drawY = flagY + offsetY + (flagHeight - drawH) * 0.5;
+
+            // Draw strip
+            ctx.drawImage(
+                this.image,
+                sx, sy, Math.max(sw, 1), sh,
+                drawX, drawY, sliceWidth + 0.6, drawH
+            );
+
+            // Shading & Highlights based on surface normal slope
+            const light = slope * this.options.shading * this.windGust;
+            if (light > 0) {
+                const alpha = Math.min(light * 0.7, 0.42);
+                ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+                ctx.fillRect(drawX, drawY, sliceWidth + 0.6, drawH);
+            } else if (light < 0) {
+                const alpha = Math.min(-light * 1.0, 0.52);
+                ctx.fillStyle = `rgba(0, 0, 0, ${alpha})`;
+                ctx.fillRect(drawX, drawY, sliceWidth + 0.6, drawH);
+            }
+        }
+
+        // Flagpole rendering
+        if (this.options.pole) {
+            // Shadow behind pole
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
+            ctx.fillRect(poleWidth + 2, 8, 3, h - 14);
+
+            // Chrome/Metallic pole
+            const poleGrad = ctx.createLinearGradient(0, 0, poleWidth, 0);
+            poleGrad.addColorStop(0, '#64748B');
+            poleGrad.addColorStop(0.3, '#F1F5F9');
+            poleGrad.addColorStop(0.6, '#CBD5E1');
+            poleGrad.addColorStop(1, '#334155');
+
+            ctx.fillStyle = poleGrad;
+            ctx.beginPath();
+            ctx.roundRect ? ctx.roundRect(4, 10, poleWidth, h - 16, 2) : ctx.rect(4, 10, poleWidth, h - 16);
+            ctx.fill();
+
+            // Gold Finial Sphere at top of flagpole
+            const ballX = 4 + poleWidth / 2;
+            const ballY = 10;
+            const ballGrad = ctx.createRadialGradient(ballX - 2, ballY - 2, 1, ballX, ballY, 7);
+            ballGrad.addColorStop(0, '#FEF08A');
+            ballGrad.addColorStop(0.5, '#EAB308');
+            ballGrad.addColorStop(1, '#854D0E');
+            ctx.fillStyle = ballGrad;
+            ctx.beginPath();
+            ctx.arc(ballX, ballY, 7, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Brass grommet rings attaching flag to pole
+            const ringGrad = ctx.createLinearGradient(poleWidth - 2, 0, poleWidth + 6, 0);
+            ringGrad.addColorStop(0, '#CA8A04');
+            ringGrad.addColorStop(0.5, '#FDE047');
+            ringGrad.addColorStop(1, '#854D0E');
+
+            // Top grommet
+            ctx.fillStyle = ringGrad;
+            ctx.beginPath();
+            ctx.arc(flagX - 2, flagY + 8, 4, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Bottom grommet
+            ctx.beginPath();
+            ctx.arc(flagX - 2, flagY + flagHeight - 8, 4, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        this.animId = requestAnimationFrame(this.render);
+    }
+}
+
+/**
+ * 13. Initialize Home Card Waving Flag
+ */
+let cardFlagInstance = null;
+
+function initWavingFlag() {
+    const cardCanvas = document.getElementById('cardFlagCanvas');
+    if (!cardCanvas) return;
+
+    const imgSrc = cardCanvas.getAttribute('data-flag-src') || '/images/bendera-himadikom.jpg';
+    cardFlagInstance = new WavingFlag(cardCanvas, imgSrc, {
+        pole: true,
+        amplitude: 15,
+        speed: 0.0036,
+    });
+
+    // Pause when offscreen to save battery/CPU
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                cardFlagInstance.start();
+            } else {
+                cardFlagInstance.stop();
+            }
+        });
+    }, { threshold: 0.05 });
+    observer.observe(cardCanvas);
+
+    // Boost wind button
+    const gustBtn = document.getElementById('flagWindGustBtn');
+    if (gustBtn) {
+        gustBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            cardFlagInstance.gust(2.6);
+            showToast('💨 Hembusan angin kencang meniup bendera HIMADIKOM!', 'success');
+        });
+    }
 }
 
 /**

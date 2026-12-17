@@ -14,14 +14,13 @@ class HomeController extends Controller
     {
         $profile = $this->getProfileData();
         $divisions = $this->getDivisionsData();
-        $recentPrograms = array_slice($this->getProgramsData(), 0, 3);
         try {
             $recentAspirations = Aspiration::latest()->take(3)->get();
         } catch (\Throwable) {
             $recentAspirations = collect();
         }
 
-        return view('home', compact('profile', 'divisions', 'recentPrograms', 'recentAspirations'));
+        return view('home', compact('profile', 'divisions', 'recentAspirations'));
     }
 
     /**
@@ -43,17 +42,6 @@ class HomeController extends Controller
         $divisions = $this->getDivisionsData();
 
         return view('divisions', compact('divisions'));
-    }
-
-    /**
-     * Show the dedicated Program Kerja (Proker) page.
-     */
-    public function programs(): View
-    {
-        $programs = $this->getProgramsData();
-        $divisions = $this->getDivisionsData();
-
-        return view('programs', compact('programs', 'divisions'));
     }
 
     /**
@@ -80,7 +68,7 @@ class HomeController extends Controller
             'full_name' => 'Himpunan Mahasiswa Diploma Komputer',
             'faculty' => 'Sekolah Vokasi Universitas Pakuan',
             'cabinet' => 'Kabinet Sinergi Vokasi',
-            'period' => '2026/2027',
+            'period' => '2026-2027',
             'tagline' => 'Sinergi, Inovasi, & Prestasi dalam Teknologi Vokasi',
             'description' => 'HIMADIKOM merupakan organisasi kemahasiswaan tingkat program studi di Sekolah Vokasi Universitas Pakuan yang menghimpun seluruh mahasiswa Diploma III Komputer (Manajemen Informatika dan Teknik Komputer). Bersifat HIMPUNAN KEPROFESIAN dengan senantiasa menjunjung tinggi nilai-nilai kekeluargaan.',
             'history' => 'HIMADIKOM dibentuk pada hari Senin, 7 Juli 2007 (07-07-2007) dengan angkatan pertama berjumlah 7 orang, dan diresmikan pada hari Sabtu, 13 Juni 2009. Menjadi pilar kemahasiswaan yang menyeimbangkan IPTEK dan IMTAQ.',
@@ -249,234 +237,327 @@ class HomeController extends Controller
     }
 
     /**
-     * Leaders data repository.
+     * Leaders data repository (Birokrasi & BPH Resmi HIMADIKOM).
      */
     private function getLeadersData(): array
     {
-        return [
+        $ketua = [
+            'name' => 'Maulana Akbar',
+            'role' => 'Ketua Himpunan 2026-2027',
+            'short_role' => 'Ketua Himpunan',
+            'nim' => '085024010',
+            'program' => 'Manajemen Informatika',
+            'quote' => 'Memimpin dengan keteladanan, mempererat solidaritas, dan menggerakkan inovasi teknologi vokasi terdepan.',
+            'avatar' => asset('images/leaders/ketua_maulana_transparent.png'),
+            'full_photo' => asset('images/leaders/ketua_maulana_transparent.png'),
+            'official_pdh' => asset('images/leaders/ketua_maulana_transparent.png'),
+            'badge' => 'Ketua Himpunan',
+        ];
+
+        $sekretaris = [
             [
-                'name' => 'Muhammad Rizky Pratama',
-                'role' => 'Ketua Himpunan',
-                'nim' => '065123001',
-                'program' => 'Manajemen Informatika',
-                'quote' => 'Memimpin dengan teladan, berkarya dengan nurani dan teknologi.',
-                'avatar' => 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
-            ],
-            [
-                'name' => 'Fadhil Aditya Rahman',
-                'role' => 'Wakil Ketua Himpunan',
-                'nim' => '065123015',
+                'name' => 'Asep Saefudin',
+                'role' => 'Sekretaris Umum 1',
+                'short_role' => 'Sekum 1',
+                'nim' => '084025004',
                 'program' => 'Teknik Komputer',
-                'quote' => 'Sinergi tanpa batas demi kemajuan bersama Diploma Komputer.',
-                'avatar' => 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
+                'quote' => 'Tata kelola birokrasi tertib, persuratan digital presisi, dan sinergi administrasi kepengurusan.',
+                'avatar' => asset('images/leaders/sekum_asep_transparent.png').'?v=2',
+                'card_photo' => asset('images/leaders/sekum_asep_transparent.png').'?v=2',
+                'official_pdh' => asset('images/leaders/sekum_asep_transparent.png').'?v=2',
+                'badge' => 'Sekretaris Umum 1',
             ],
             [
-                'name' => 'Aulia Rahmadani',
-                'role' => 'Sekretaris Umum',
-                'nim' => '065123042',
-                'program' => 'Manajemen Informatika',
-                'quote' => 'Tata kelola tertib menghasilkan gerak organisasi yang terarah.',
-                'avatar' => 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80',
+                'name' => 'Lereta Lugina Fajrin',
+                'role' => 'Sekretaris Umum 2',
+                'short_role' => 'Sekum 2',
+                'nim' => '084025011',
+                'program' => 'Teknik Komputer',
+                'quote' => 'Presisi dokumentasi notulensi, kearsipan berkas resmi terpadu, dan kelancaran alur informasi internal.',
+                'avatar' => asset('images/leaders/sekum_lereta_transparent.png').'?v=1',
+                'card_photo' => asset('images/leaders/sekum_lereta_transparent.png').'?v=1',
+                'official_pdh' => asset('images/leaders/sekum_lereta_transparent.png').'?v=1',
+                'badge' => 'Sekretaris Umum 2',
+            ],
+        ];
+
+        $bendahara = [
+            [
+                'name' => 'M Raflie Alrifali',
+                'role' => 'Bendahara Umum 1',
+                'short_role' => 'Bedum 1',
+                'nim' => '084024008',
+                'program' => 'Teknik Komputer',
+                'quote' => 'Akuntabilitas finansial, transparansi pembukuan, dan profesionalisme anggaran adalah pilar kepercayaan amanah himpunan.',
+                'avatar' => asset('images/leaders/bendahara_raflie_portrait.png'),
+                'card_photo' => asset('images/leaders/bendahara_raflie_card.png'),
+                'official_pdh' => asset('images/leaders/bendahara_raflie_transparent.png'),
+                'badge' => 'Bendahara Umum 1',
             ],
             [
-                'name' => 'Nabila Putri Azzahra',
-                'role' => 'Bendahara Umum',
-                'nim' => '065123089',
-                'program' => 'Manajemen Informatika',
-                'quote' => 'Transparansi dan akuntabilitas adalah kunci kepercayaan amanah.',
-                'avatar' => 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=400&q=80',
+                'name' => 'Julia Gysca Arnezza',
+                'role' => 'Bendahara Umum 2',
+                'short_role' => 'Bedum 2',
+                'nim' => '084024007',
+                'program' => 'Teknik Komputer',
+                'quote' => 'Manajemen sirkulasi dana yang cermat dan berkeadilan untuk mendukung realisasi seluruh program kerja himpunan.',
+                'avatar' => asset('images/leaders/bendahara_nezza_portrait.png'),
+                'card_photo' => asset('images/leaders/bendahara_nezza_card.png'),
+                'official_pdh' => asset('images/leaders/bendahara_nezza_transparent.png'),
+                'badge' => 'Bendahara Umum 2',
             ],
+        ];
+
+        $kabid = [
+            [
+                'name' => 'Hamdan Slamet Riyadi',
+                'role' => 'Kepala Bidang 1 (Umum)',
+                'short_role' => 'Kabid 1',
+                'bidang' => 'Bidang Umum',
+                'nim' => '085024007',
+                'program' => 'Manajemen Informatika',
+                'badge' => 'Bidang Umum',
+                'avatar' => asset('images/leaders/kabid_hamdan_transparent.png').'?v=1',
+                'quote' => 'Mengkoordinasikan pilar pembinaan karakter organisasi, minat bakat, dan keilmuan akademik seluruh mahasiswa.',
+                'divisions' => [
+                    ['name' => 'Minat & Bakat', 'koor' => 'Adin', 'anggota' => ['Yuri']],
+                    ['name' => 'Kaderisasi', 'koor' => 'Fajar', 'anggota' => ['Hapidh']],
+                    ['name' => 'Akademik', 'koor' => 'M Fauzan Assajjad', 'anggota' => ['Fio']],
+                ],
+            ],
+            [
+                'name' => 'Rio Dwi Yulian',
+                'role' => 'Kepala Bidang 2 (Keprofesian)',
+                'short_role' => 'Kabid 2',
+                'bidang' => 'Bidang Keprofesian',
+                'nim' => '084024015',
+                'program' => 'Teknik Komputer',
+                'badge' => 'Bidang Keprofesian',
+                'avatar' => asset('images/leaders/kabid_rio_transparent.png').'?v=1',
+                'quote' => 'Membangun sinergi diplomasi kemitraan strategis eksternal dan memperluas corong transformasi informasi digital.',
+                'divisions' => [
+                    ['name' => 'Humas', 'koor' => 'Dandi', 'anggota' => ['Ragil', 'Eng']],
+                    ['name' => 'Infokom', 'koor' => 'Azka', 'anggota' => ['Azriel', 'Daffa']],
+                ],
+            ],
+        ];
+
+        return [
+            'ketua' => $ketua,
+            'sekretaris' => $sekretaris,
+            'bendahara' => $bendahara,
+            'kabid' => $kabid,
+            // Backwards compatibility for numeric array indexing
+            0 => $ketua,
+            1 => $sekretaris[0],
+            2 => $sekretaris[1],
+            3 => $bendahara[0],
+            4 => $bendahara[1],
         ];
     }
 
     /**
-     * Divisions data repository.
+     * Divisions data repository (Resmi HIMADIKOM SV Universitas Pakuan).
      */
     private function getDivisionsData(): array
     {
         return [
             [
-                'id' => 'litbang',
-                'name' => 'Litbang (Pendidikan & Riset Teknologi)',
-                'short_name' => 'Litbang',
-                'badge' => 'Teknologi & Riset',
+                'id' => 'akademik',
+                'name' => 'Divisi Akademik',
+                'short_name' => 'Akademik',
+                'badge' => 'Keilmuan & Riset IT',
                 'color' => '#2ecc71',
-                'tagline' => 'Eksplorasi Teknologi Terdepan & Penguatan Skill Koding',
-                'desc' => 'Divisi yang berfokus pada peningkatan kemampuan akademik dan keahlian teknis mahasiswa dalam bidang rekayasa perangkat lunak, AI, cloud computing, IoT, dan jaringan.',
+                'tagline' => 'Eksplorasi Keilmuan, Peningkatan Kompetensi & Riset Terapan',
+                'desc' => 'Divisi yang berfokus pada peningkatan kemampuan akademik dan keahlian teknis mahasiswa dalam bidang rekayasa perangkat lunak, AI, cloud computing, IoT, dan teknologi terapan vokasi.',
+                'cover_photo' => asset('images/divisions/akademik_hd.png'),
                 'duties' => [
-                    'Menyelenggarakan workshop, bootcamp, dan sertifikasi keahlian IT.',
-                    'Memfasilitasi riset mahasiswa dan kompetisi teknologi tingkat regional/nasional.',
-                    'Mengelola Study Club (Web Dev, Mobile Dev, UI/UX, & Networking).',
+                    'Menyelenggarakan workshop koding, bootcamp teknologi, dan sertifikasi keahlian IT.',
+                    'Memfasilitasi riset ilmiah mahasiswa dan bimbingan kompetisi lomba nasional.',
+                    'Mengelola Study Club Dikom (Web Dev, Mobile Apps, UI/UX, & Networking).',
                 ],
                 'highlight_proker' => ['Dikom Code Camp', 'Workshop AI & Laravel', 'Study Club Rutin'],
-                'koordinator' => 'Dimas Arya Saputra',
+                'koordinator' => 'M Fauzan Assajjad',
+                'members_count' => 2,
+                'members' => [
+                    [
+                        'name' => 'M Fauzan Assajjad',
+                        'role' => 'Koordinator Divisi Akademik',
+                        'nim' => '084024002',
+                        'program' => 'Teknik Komputer',
+                        'photo' => asset('images/members/akademik_fauzan_transparent.png').'?v=1',
+                    ],
+                    [
+                        'name' => 'Fio',
+                        'role' => 'Staff Divisi Akademik',
+                        'photo' => asset('images/members/akademik_member_1.png'),
+                    ],
+                ],
             ],
             [
-                'id' => 'kominfo',
-                'name' => 'Kominfo (Media & Informasi Kreatif)',
-                'short_name' => 'Kominfo',
-                'badge' => 'Media & Branding',
-                'color' => '#38ef7d',
-                'tagline' => 'Corong Komunikasi, Kreativitas Desain & Citra Positif Himpunan',
-                'desc' => 'Divisi garda depan dalam publikasi informasi, pengelolaan media sosial, dokumentasi multimedia, dan perancangan aset visual kreatif organisasi.',
+                'id' => 'kaderisasi',
+                'name' => 'Divisi Kaderisasi',
+                'short_name' => 'Kaderisasi',
+                'badge' => 'Regenerasi & Karakter',
+                'color' => '#20bf6b',
+                'tagline' => 'Membangun Karakter, Integritas, dan Loyalitas Regenerasi Kader',
+                'desc' => 'Divisi yang bertanggung jawab terhadap sistem pembinaan karakter, penanaman nilai ideologi himpunan, pembekalan kepemimpinan, dan regenerasi kepengurusan HIMADIKOM.',
+                'cover_photo' => asset('images/divisions/kaderisasi_hd.png'),
                 'duties' => [
-                    'Mengelola kanal resmi media sosial (Instagram, TikTok, YouTube, Website).',
-                    'Membuat konten edukatif seputar tren dunia teknologi dan info akademik.',
-                    'Mendokumentasikan seluruh rangkaian kegiatan resmi HIMADIKOM.',
+                    'Merancang dan memimpin prosesi kaderisasi resmi DIPLOMAT mahasiswa baru.',
+                    'Menyelenggarakan Latihan Dasar Organisasi (LDO) dan upgrading pengurus.',
+                    'Mempererat kohesi sosial, keakraban, dan kedisiplinan keluarga besar Dikom.',
+                ],
+                'highlight_proker' => ['DIPLOMAT 2026', 'Malam Keakraban (Makrab)', 'Latihan Dasar Organisasi (LDO)'],
+                'koordinator' => 'Fajar',
+                'members_count' => 2,
+                'members' => [
+                    [
+                        'name' => 'Fajar',
+                        'role' => 'Koordinator Divisi Kaderisasi',
+                        'photo' => asset('images/members/kaderisasi_member_2.png'),
+                    ],
+                    [
+                        'name' => 'Hapidh',
+                        'role' => 'Staff Divisi Kaderisasi',
+                        'photo' => asset('images/members/kaderisasi_member_1.png'),
+                    ],
+                ],
+            ],
+            [
+                'id' => 'minat_bakat',
+                'name' => 'Divisi Minat & Bakat',
+                'short_name' => 'Minat & Bakat',
+                'badge' => 'Sport, Seni & E-Sport',
+                'color' => '#38ef7d',
+                'tagline' => 'Wadah Penyaluran Bakat Olahraga, Seni, dan Prestasi E-Sport',
+                'desc' => 'Divisi yang memfasilitasi dan mengasah potensi non-akademik mahasiswa di bidang olahraga fisik, kompetisi game elektronik kompetitif (E-Sport), dan ekspresi kesenian.',
+                'cover_photo' => asset('images/divisions/minat_bakat_hd.png'),
+                'duties' => [
+                    'Menyelenggarakan turnamen kompetitif E-Sport bergengsi (MLBB, Valorant, PUBG).',
+                    'Mengkoordinasikan latihan rutin olahraga futsal, basket, dan badminton.',
+                    'Menyiapkan kontingen mahasiswa berprestasi untuk kejuaraan PORSENI kampus.',
+                ],
+                'highlight_proker' => ['Dikom Esports Championship', 'Sparring Day Futsal', 'Dikom Acoustic Session'],
+                'koordinator' => 'Adin',
+                'members_count' => 2,
+                'members' => [
+                    [
+                        'name' => 'Adin',
+                        'role' => 'Koordinator Divisi Minat & Bakat',
+                        'photo' => asset('images/members/minat_bakat_member_2.png'),
+                    ],
+                    [
+                        'name' => 'Yuri',
+                        'role' => 'Staff Divisi Minat & Bakat',
+                        'photo' => asset('images/members/minat_bakat_member_1.png'),
+                    ],
+                ],
+            ],
+            [
+                'id' => 'infokom',
+                'name' => 'Divisi Infokom (Informasi & Komunikasi)',
+                'short_name' => 'Infokom',
+                'badge' => 'Media, Kreatif & Desain',
+                'color' => '#11998e',
+                'tagline' => 'Corong Komunikasi, Kreativitas Desain & Citra Positif Himpunan',
+                'desc' => 'Divisi sentral dalam pengelolaan media sosial resmi, branding visual, fotografi, videografi, dan perancangan portal informasi digital HIMADIKOM.',
+                'cover_photo' => asset('images/divisions/infokom_hd.png'),
+                'duties' => [
+                    'Mengelola akun resmi Instagram @himadikom.unpak, TikTok, YouTube, dan Website.',
+                    'Merancang feed, story, poster informasi kegiatan, serta bulletin tech edukatif.',
+                    'Mendokumentasikan seluruh rangkaian kegiatan resmi dan momen berharga himpunan.',
                 ],
                 'highlight_proker' => ['Dikom Pods (Podcast)', 'Social Media Management', 'Bulletin Tech Vokasi'],
-                'koordinator' => 'Salsabila Jasmine',
+                'koordinator' => 'Azka',
+                'members_count' => 3,
+                'members' => [
+                    [
+                        'name' => 'Azka',
+                        'role' => 'Koordinator Divisi Infokom',
+                        'photo' => asset('images/members/infokom_member_2.png'),
+                    ],
+                    [
+                        'name' => 'Azriel',
+                        'role' => 'Staff Desain Grafis & Multimedia',
+                        'photo' => asset('images/members/infokom_member_1.png'),
+                    ],
+                    [
+                        'name' => 'Daffa',
+                        'role' => 'Staff Web & Dokumentasi Visual',
+                        'photo' => asset('images/members/infokom_member_3.png'),
+                    ],
+                ],
             ],
             [
                 'id' => 'humas',
-                'name' => 'Humas (Hubungan Masyarakat & Eksternal)',
+                'name' => 'Divisi Humas (Hubungan Masyarakat)',
                 'short_name' => 'Humas',
-                'badge' => 'Kemitraan & Relasi',
-                'color' => '#11998e',
-                'tagline' => 'Menjembatani Sinergi Antara Kampus, Industri, dan Masyarakat',
-                'desc' => 'Divisi yang bertugas membangun dan merawat hubungan diplomasi, kemitraan strategis dengan perusahaan industri IT, organisasi eksternal kampus, dan jejaring alumni.',
+                'badge' => 'Kemitraan & Diplomasi',
+                'color' => '#00b894',
+                'tagline' => 'Menjembatani Sinergi Antara Kampus, Industri, dan Jejaring Alumni',
+                'desc' => 'Divisi yang bertugas membangun dan merawat hubungan diplomasi, kemitraan strategis dengan perusahaan industri IT ternama, ormawa eksternal kampus, dan alumni.',
+                'cover_photo' => asset('images/divisions/humas_hd.png'),
                 'duties' => [
-                    'Menginisiasi kerja sama kemitraan sponsorship dan media partner.',
-                    'Menyelenggarakan Company Visit (kunjungan industri) ke tech company ternama.',
-                    'Mengelola database dan silaturahmi alumni Diploma Komputer SV Unpak.',
+                    'Menginisiasi kemitraan sponsorship, media partner, dan kolaborasi industri.',
+                    'Menyelenggarakan Company Visit (kunjungan industri) ke tech unicorn terkemuka.',
+                    'Mengelola database serta forum silaturahmi alumni Diploma Komputer SV Unpak.',
                 ],
                 'highlight_proker' => ['HIMADIKOM Goes to Industry', 'Alumni Sharing Session', 'Kunjungan Antar Himpunan'],
-                'koordinator' => 'Bintang Mahendra',
+                'koordinator' => 'Dandi',
+                'members_count' => 3,
+                'members' => [
+                    [
+                        'name' => 'Dandi',
+                        'role' => 'Koordinator Divisi Humas',
+                        'photo' => asset('images/members/humas_member_2.png'),
+                    ],
+                    [
+                        'name' => 'Ragil',
+                        'role' => 'Staff Diplomasi Eksternal',
+                        'photo' => asset('images/members/humas_member_1.png'),
+                    ],
+                    [
+                        'name' => 'Eng',
+                        'role' => 'Staff Jejaring Alumni & Kemitraan',
+                        'photo' => asset('images/members/humas_member_3.png'),
+                    ],
+                ],
             ],
             [
-                'id' => 'mikat',
-                'name' => 'Mikat (Minat & Bakat Mahasiswa)',
-                'short_name' => 'Mikat',
-                'badge' => 'Esports & Sport',
-                'color' => '#2ecc71',
-                'tagline' => 'Wadah Penyaluran Bakat Olahraga, Seni, dan E-Sport',
-                'desc' => 'Divisi yang memfasilitasi dan mengasah potensi non-akademik mahasiswa di bidang olahraga fisik, kompetisi game elektronik (E-Sport), dan seni pertunjukan.',
+                'id' => 'kesdanus',
+                'name' => 'Divisi Kesejahteraan dan Danus',
+                'short_name' => 'Kesdanus',
+                'badge' => 'Bisnis & Kesejahteraan',
+                'color' => '#ff7b00',
+                'tagline' => 'Kemandirian Finansial Lewat Jiwa Technopreneur & Kesejahteraan Mahasiswa',
+                'desc' => 'Divisi yang mengelola unit bisnis mandiri, pencarian dana usaha kreatif, merchandise resmi, serta advokasi kesejahteraan dan fasilitas bagi mahasiswa Diploma Komputer.',
+                'cover_photo' => asset('images/divisions/kesdanus_hd.png'),
                 'duties' => [
-                    'Menyelenggarakan turnamen kompetitif E-Sport (MLBB, Valorant, PUBG).',
-                    'Mengkoordinasikan latihan rutin futsal, badminton, dan basket.',
-                    'Menyiapkan kontingen mahasiswa untuk kejuaraan PORSENI kampus.',
+                    'Memproduksi dan memasarkan official merchandise resmi berkualitas HIMADIKOM.',
+                    'Menyelenggarakan usaha mandiri dan stand kuliner kreatif pada event kampus.',
+                    'Mewadahi advokasi kesejahteraan dan aspirasi finansial mahasiswa.',
                 ],
-                'highlight_proker' => ['Dikom Esports Championship', 'Sparring Day Futsal', 'Dikom Acoustic Session'],
-                'koordinator' => 'Gilang Ramadhan',
-            ],
-            [
-                'id' => 'kwu',
-                'name' => 'Kewirausahaan (KWU & Bisnis Kreatif)',
-                'short_name' => 'KWU',
-                'badge' => 'Bisnis & Danus',
-                'color' => '#00b894',
-                'tagline' => 'Menciptakan Kemandirian Finansial Lewat Jiwa Technopreneur',
-                'desc' => 'Divisi yang mengelola unit bisnis kreatif, pencarian dana usaha mandiri (danus), serta mengasah mental wirausaha digital mahasiswa Diploma Komputer.',
-                'duties' => [
-                    'Memproduksi dan memasarkan official merchandise resmi HIMADIKOM.',
-                    'Menyediakan layanan percetakan, merchandise custom, dan konsumsi event.',
-                    'Mengadakan webinar seputar technopreneurship dan digital business.',
-                ],
-                'highlight_proker' => ['Official Merch Himadikom Store', 'Food Fair Danus', 'Webinar Technopreneur'],
+                'highlight_proker' => ['Official Merch Himadikom Store', 'Food Fair Danus Kampus', 'Advokasi Kesejahteraan Mahasiswa'],
                 'koordinator' => 'Anisa Tiara Dewi',
-            ],
-            [
-                'id' => 'psda',
-                'name' => 'PSDA (Pengembangan Sumber Daya Anggota)',
-                'short_name' => 'PSDA',
-                'badge' => 'Kaderisasi & SDM',
-                'color' => '#20bf6b',
-                'tagline' => 'Membangun Karakter, Integritas, dan Solidaritas Kader',
-                'desc' => 'Divisi yang bertanggung jawab dalam proses kaderisasi, upgrading kepengurusan, pelatihan kepemimpinan, dan menjaga keharmonisan internal pengurus serta anggota.',
-                'duties' => [
-                    'Menyelenggarakan LDKM (Latihan Dasar Kepemimpinan Mahasiswa).',
-                    'Mengadakan Upgrading Pengurus dan Malam Keakraban (Makrab).',
-                    'Melakukan evaluasi berkala kinerja dan kesehatan organisasi.',
+                'members_count' => 3,
+                'members' => [
+                    [
+                        'name' => 'Anisa Tiara Dewi',
+                        'role' => 'Koordinator Divisi Kesdanus',
+                        'photo' => asset('images/members/kesdanus_member_2.png'),
+                    ],
+                    [
+                        'name' => 'Daffa Maulana',
+                        'role' => 'Staff Usaha Mandiri & Store',
+                        'photo' => asset('images/members/kesdanus_member_1.png'),
+                    ],
+                    [
+                        'name' => 'Yoga Pratama',
+                        'role' => 'Staff Logistik & Kesejahteraan Anggota',
+                        'photo' => asset('images/members/kesdanus_member_3.png'),
+                    ],
                 ],
-                'highlight_proker' => ['LDKM Komputer', 'Malam Keakraban (Makrab)', 'Upgrading Internal BPH'],
-                'koordinator' => 'Kevin Alamsyah',
-            ],
-        ];
-    }
-
-    /**
-     * Programs data repository.
-     */
-    private function getProgramsData(): array
-    {
-        return [
-            [
-                'title' => 'DIKOM IT FESTIVAL 2026',
-                'division' => 'litbang',
-                'division_name' => 'Litbang & Humas',
-                'category' => 'Seminar & Kompetisi Nasional',
-                'status' => 'Akan Datang',
-                'date' => '15-17 Oktober 2026',
-                'location' => 'Auditorium Vokasi Unpak & Hybrid',
-                'description' => 'Pekan teknologi akbar tahunan HIMADIKOM yang menghadirkan Seminar Nasional AI, Hackathon Coding 24 Jam, serta Expo Karya Inovasi Mahasiswa.',
-                'progress' => 65,
-                'target' => 'Mahasiswa se-Indonesia',
-                'badge_color' => 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
-            ],
-            [
-                'title' => 'Fullstack Web & Mobile Bootcamp',
-                'division' => 'litbang',
-                'division_name' => 'Litbang',
-                'category' => 'Pelatihan & Workshop',
-                'status' => 'Sedang Berjalan',
-                'date' => 'Setiap Sabtu (Bulan September - Oktober)',
-                'location' => 'Lab Komputer Vokasi 02',
-                'description' => 'Program intensif pembelajaran praktis membuat aplikasi modern menggunakan Laravel, Tailwind CSS, dan REST API bersama mentor senior.',
-                'progress' => 40,
-                'target' => 'Anggota & Mahasiswa Baru',
-                'badge_color' => 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30',
-            ],
-            [
-                'title' => 'HIMADIKOM Goes to Industry',
-                'division' => 'humas',
-                'division_name' => 'Humas',
-                'category' => 'Kunjungan Industri',
-                'status' => 'Akan Datang',
-                'date' => '12 November 2026',
-                'location' => 'Unicorn Tech Hub Jakarta',
-                'description' => 'Kunjungan studi lapangan langsung ke kantor startup teknologi dan data center terkemuka untuk memahami budaya kerja engineer profesional.',
-                'progress' => 50,
-                'target' => 'Mahasiswa Tingkat Akhir',
-                'badge_color' => 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
-            ],
-            [
-                'title' => 'Dikom Esports Championship Season 4',
-                'division' => 'mikat',
-                'division_name' => 'Mikat',
-                'category' => 'Turnamen E-Sport',
-                'status' => 'Akan Datang',
-                'date' => '5-7 Desember 2026',
-                'location' => 'Online & Main Stage SV Unpak',
-                'description' => 'Ajang pertarungan kompetitif bergengsi game Mobile Legends dan Valorant antar universitas dan sekolah se-Bogor Raya berhadiah total jutaan rupiah.',
-                'progress' => 30,
-                'target' => 'Pelajar & Mahasiswa',
-                'badge_color' => 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
-            ],
-            [
-                'title' => 'LDKM & Makrab Mahasiswa Komputer',
-                'division' => 'psda',
-                'division_name' => 'PSDA',
-                'category' => 'Kaderisasi & Keakraban',
-                'status' => 'Terlaksana',
-                'date' => '18-19 Agustus 2026',
-                'location' => 'Villa Alam Puncak, Bogor',
-                'description' => 'Latihan dasar kepemimpinan dan malam keakraban bersama mahasiswa baru untuk menumbuhkan rasa memiliki, kepemimpinan, dan solidaritas keluarga besar Dikom.',
-                'progress' => 100,
-                'target' => 'Mahasiswa Baru Angkatan 2026',
-                'badge_color' => 'bg-teal-500/20 text-teal-400 border-teal-500/30',
-            ],
-            [
-                'title' => 'Himadikom Official Merch Drop 2026',
-                'division' => 'kwu',
-                'division_name' => 'KWU',
-                'category' => 'Kewirausahaan',
-                'status' => 'Sedang Berjalan',
-                'date' => '10 September - 5 Oktober 2026',
-                'location' => 'Himadikom Store & Online Store',
-                'description' => 'Pre-order jaket varsity, t-shirt eksklusif bertema IT, lanyard, keychain, dan stiker hologram resmi HIMADIKOM edisi terbatas.',
-                'progress' => 75,
-                'target' => 'Seluruh Civitas Vokasi',
-                'badge_color' => 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30',
             ],
         ];
     }
